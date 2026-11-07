@@ -1,0 +1,13 @@
+{
+  "name": "2b-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "App web statica per leggere e scrivere il second brain (repo privata) dal browser, tramite l'API di GitHub. Zero dipendenze.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

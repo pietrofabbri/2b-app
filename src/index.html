@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Second brain</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <!-- Schermata di accesso -->
+  <main id="accesso" class="accesso" hidden>
+    <h1>Second brain</h1>
+    <p>Questa app legge e scrive il tuo second brain (una repo <strong>privata</strong> su GitHub) direttamente dal browser. Non c'è nessun server: parla solo con <code>api.github.com</code>.</p>
+    <form id="form-accesso" novalidate>
+      <label for="campo-repo">Repo del second brain</label>
+      <input id="campo-repo" name="repo" placeholder="utente/2b" autocomplete="off" spellcheck="false" required>
+      <label for="campo-token">Token personale (fine-grained)</label>
+      <input id="campo-token" name="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
+      <label class="spunta"><input id="campo-ricorda" type="checkbox"> Ricordami su questo dispositivo</label>
+      <p class="piccolo">Senza spunta il token resta solo finché chiudi la scheda. Con la spunta resta salvato in questo browser: usala solo su dispositivi tuoi.</p>
+      <button type="submit">Entra</button>
+      <p id="errore-accesso" class="errore" role="alert"></p>
+    </form>
+    <details>
+      <summary>Come creo il token</summary>
+      <ol>
+        <li>Apri <a id="link-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">la pagina di creazione del token</a>: nome, scadenza (90 giorni) e permessi sono già compilati.</li>
+        <li><em>Repository access</em> → <strong>Only select repositories</strong> → scegli solo la repo del second brain.</li>
+        <li><em>Permissions</em> → <em>Repository permissions</em> → <strong>Contents: Read and write</strong> (Metadata: Read-only si aggiunge da solo).</li>
+        <li><strong>Generate token</strong>, copialo e incollalo qui sopra. GitHub non te lo mostrerà più.</li>
+        <li>Quando scade, ripeti: l'app ti riporterà qui.</li>
+      </ol>
+    </details>
+  </main>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <header class="barra">
+      <button id="btn-menu" class="solo-mobile" title="Elenco note" aria-label="Elenco note">☰</button>
+      <a href="#/" class="marchio" id="marchio">2b</a>
+      <input id="campo-cerca" type="search" placeholder="Cerca (/)" aria-label="Cerca" autocomplete="off">
+      <nav class="azioni">
+        <button id="btn-nuova" title="Nuova nota (n)">Nuova</button>
+        <button id="btn-oggi" title="Nota di oggi (o)">Oggi</button>
+        <button id="btn-grafo" title="Grafo (g)">Grafo</button>
+        <button id="btn-esci" title="Esci e dimentica il token">Esci</button>
+      </nav>
+    </header>
+    <div class="corpo">
+      <aside id="pannello-file" class="pannello-file">
+        <input id="filtro-file" type="search" placeholder="Filtra file" aria-label="Filtra file" autocomplete="off">
+        <ul id="albero" class="albero"></ul>
+      </aside>
+      <section id="vista" class="vista" aria-live="polite"></section>
+      <aside id="pannello-link" class="pannello-link"></aside>
+    </div>
+    <footer id="stato" class="stato"></footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
