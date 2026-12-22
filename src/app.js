@@ -3,10 +3,11 @@
 import {
   indovinaRepo, repoValida, urlNuovoToken, percorsoOggi, slug, contenutoNuovaNota, contenutoGiornaliera,
   separaFrontmatter, utf8InBase64, base64InUtf8, risolviWikilink, risolviRelativo, markdownInHtml,
-  cerca, leggiJsonl, sembraToken, escapeHtml,
+  cerca, leggiJsonl, sembraToken, escapeHtml, rottaPannello,
 } from "./lib.js";
 import { creaGrafo, TIPI, coloreTipo } from "./grafo.js";
 import { mostra3D } from "./mappa-vista.js";
+import { mostraSupervisione } from "./supervisione.js";
 
 const API = "https://api.github.com";
 const CHIAVE = "2b-app:accesso";
@@ -20,6 +21,8 @@ const stato = {
   corrente: null,      // { percorso, sha, testo }
   modifica: false,
   grafoVista: null,
+  supervisione: null,  // riquadro aperto
+  postoSupervisione: "", // dove si era nel pannello, per tornarci
 };
 
 // ---------- Accesso e memoria del token ----------
@@ -110,6 +113,7 @@ function mostraAccesso(errore = "") {
 
 function esci(motivo = "") {
   dimenticaAccesso();
+  chiudiSupervisione(); stato.postoSupervisione = "";
   Object.assign(stato, { repo: null, token: null, file: [], indice: null, grafo: null, ambiti: undefined, corrente: null, modifica: false });
   stato.grafoVista?.distruggi(); stato.grafoVista = null;
   mostraAccesso(motivo);
@@ -328,6 +332,28 @@ async function mostraVistaSpazio() {
   }
 }
 
+async function apriSupervisione(posto) {
+  if (stato.modifica) return confirmUscita();
+  if (stato.supervisione) return stato.supervisione.vai(posto);
+  const v = $("#vista");
+  stato.corrente = null;
+  stato.grafoVista?.distruggi(); stato.grafoVista = null;
+  $("#pannello-file").classList.remove("aperto");
+  messaggio("");
+  v.classList.add("con-supervisione");
+  const turno = (stato.turnoSupervisione = {});
+  const attuale = () => stato.turnoSupervisione === turno && location.hash.startsWith("#/supervisione");
+  const aperta = await mostraSupervisione(v, { repo: stato.repo, gh, posto: posto || stato.postoSupervisione, attuale });
+  if (aperta) stato.supervisione = aperta;
+}
+function chiudiSupervisione() {
+  stato.turnoSupervisione = null;
+  $("#vista").classList.remove("con-supervisione");
+  if (!stato.supervisione) return;
+  stato.postoSupervisione = stato.supervisione.posto();
+  stato.supervisione.distruggi(); stato.supervisione = null;
+}
+
 async function mostraGrafo() {
   if (stato.modifica) return confirmUscita();
   const v = $("#vista");
@@ -366,6 +392,8 @@ function mostraHome() {
 
 async function instrada() {
   const h = location.hash || "#/";
+  if (h === "#/supervisione" || h.startsWith("#/supervisione/")) return apriSupervisione(rottaPannello(`#${h.slice("#/supervisione".length)}`));
+  chiudiSupervisione();
   if (h.startsWith("#/n/")) {
     const p = decodeURIComponent(h.slice(4));
     if (stato.corrente?.percorso === p) return;
@@ -418,6 +446,7 @@ $("#btn-nuova").onclick = () => nuovaNota();
 $("#btn-oggi").onclick = () => notaDiOggi();
 $("#btn-grafo").onclick = () => { location.hash = "#/grafo"; };
 $("#btn-spazio").onclick = () => { location.hash = "#/spazio"; };
+$("#btn-supervisione").onclick = () => { location.hash = "#/supervisione"; };
 $("#btn-menu").onclick = () => $("#pannello-file").classList.toggle("aperto");
 $("#filtro-file").addEventListener("input", (ev) => disegnaAlbero(ev.target.value));
 $("#campo-cerca").addEventListener("keydown", (ev) => {
@@ -437,6 +466,7 @@ document.addEventListener("keydown", (ev) => {
   else if (ev.key === "e" && stato.corrente && !stato.modifica) { ev.preventDefault(); stato.modifica = true; disegnaNota(); }
   else if (ev.key === "g") { ev.preventDefault(); location.hash = "#/grafo"; }
   else if (ev.key === "3") { ev.preventDefault(); location.hash = "#/spazio"; }
+  else if (ev.key === "s") { ev.preventDefault(); location.hash = "#/supervisione"; }
   else if (ev.key === "/") { ev.preventDefault(); $("#campo-cerca").focus(); }
 });
 

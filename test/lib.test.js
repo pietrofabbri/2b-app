@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   escapeHtml, indovinaRepo, repoValida, urlNuovoToken, percorsoOggi, slug, contenutoNuovaNota,
   separaFrontmatter, utf8InBase64, base64InUtf8, risolviWikilink, urlSicuro, risolviRelativo,
-  markdownInHtml, cerca, leggiJsonl, sembraToken,
+  markdownInHtml, cerca, leggiJsonl, sembraToken, repoSupervisione, rottaPannello, indirizzoPannello,
 } from "../src/lib.js";
 
 test("escape HTML", () => {
@@ -27,6 +27,14 @@ test("link del token: fine-grained, 90 giorni, contents write", () => {
   assert.equal(u.searchParams.get("expires_in"), "90");
   assert.equal(u.searchParams.get("contents"), "write");
   assert.equal(u.searchParams.get("target_name"), "utente");
+});
+
+test("supervisione: repo, rotte accettate e indirizzo sulla stessa origine", () => {
+  assert.equal(repoSupervisione("utente/2b"), "utente/supervisione");
+  assert.equal(rottaPannello("#/p/orto-di-casa/roadmap"), "#/p/orto-di-casa/roadmap");
+  for (const r of ["", undefined, "#/", "#/p/", "#/p/../x", "#/p/a/b/c", '#/p/"><img>', "javascript:alert(1)"]) assert.equal(rottaPannello(r), "");
+  assert.equal(indirizzoPannello("https://utente.github.io/2b-app/#/supervisione", "app", "#/p/orto"), "https://utente.github.io/pannello/?app=2b&accesso=app#/p/orto");
+  assert.equal(new URL(indirizzoPannello("https://utente.github.io/2b-app/", "app", "//altro.example")).origin, "https://utente.github.io");
 });
 
 test("nota di oggi e slug", () => {

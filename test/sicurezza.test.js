@@ -29,6 +29,7 @@ test("CSP rigida e nessuno script inline", () => {
   assert.match(html, /Content-Security-Policy/);
   assert.match(html, /default-src 'none'/);
   assert.match(html, /connect-src https:\/\/api\.github\.com/);
+  assert.match(html, /frame-src 'self';/);
   assert.ok(!/script-src[^;]*unsafe/.test(html));
   assert.ok(!/<script(?![^>]*\ssrc=)[^>]*>/.test(html), "script inline trovato");
   assert.ok(!/\son[a-z]+=/i.test(html), "gestore di eventi inline trovato");

@@ -27,12 +27,27 @@ export function repoValida(r) {
 export function urlNuovoToken(proprietario) {
   const p = new URLSearchParams({
     name: "2b-app",
-    description: "App web del second brain: solo la repo del second brain, Contents read and write",
+    description: "App web del second brain: repo del second brain e supervisione, Contents read and write",
     target_name: proprietario || "",
     expires_in: "90",
     contents: "write",
   });
   return `https://github.com/settings/personal-access-tokens/new?${p}`;
+}
+
+// ---------- Supervisione ----------
+/** La repo della supervisione sta accanto a quella del second brain: utente/2b → utente/supervisione. */
+export const repoSupervisione = (repo) => `${repo.split("/")[0]}/supervisione`;
+
+/** Rotta del pannello accettata: "#/" oppure "#/p/<progetto>[/<sezione>]". Tutto il resto diventa "". */
+export const rottaPannello = (r) => (/^#\/p\/[a-z0-9-]+(\/[a-z0-9-]+)?$/i.test(r || "") ? r : "");
+
+/** Indirizzo del pannello, sempre sulla stessa origine dell'app. Nell'URL non c'è mai il token. */
+export function indirizzoPannello(pagina, accesso, rotta = "") {
+  const u = new URL("../pannello/", pagina);
+  u.search = new URLSearchParams({ app: "2b", accesso }).toString();
+  u.hash = rottaPannello(rotta);
+  return u.href;
 }
 
 export function dataISO(d = new Date()) {

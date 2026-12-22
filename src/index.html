@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>Second brain</title>
@@ -29,7 +29,7 @@
       <summary>Come creo il token</summary>
       <ol>
         <li>Apri <a id="link-token" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">la pagina di creazione del token</a>: nome, scadenza (90 giorni) e permessi sono già compilati.</li>
-        <li><em>Repository access</em> → <strong>Only select repositories</strong> → scegli solo la repo del second brain.</li>
+        <li><em>Repository access</em> → <strong>Only select repositories</strong> → scegli la repo del second brain e, per la supervisione dei progetti, anche <strong>supervisione</strong>.</li>
         <li><em>Permissions</em> → <em>Repository permissions</em> → <strong>Contents: Read and write</strong> (Metadata: Read-only si aggiunge da solo).</li>
         <li><strong>Generate token</strong>, copialo e incollalo qui sopra. GitHub non te lo mostrerà più.</li>
         <li>Quando scade, ripeti: l'app ti riporterà qui.</li>
@@ -48,6 +48,7 @@
         <button id="btn-oggi" title="Nota di oggi (o)">Oggi</button>
         <button id="btn-grafo" title="Grafo (g)">Grafo</button>
         <button id="btn-spazio" title="Grafo in tre dimensioni (3)">3D</button>
+        <button id="btn-supervisione" title="Supervisione dei progetti (s)">Supervisione</button>
         <button id="btn-esci" title="Esci e dimentica il token">Esci</button>
       </nav>
     </header>

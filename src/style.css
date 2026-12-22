@@ -79,6 +79,7 @@ pre code { background: none; padding: 0; }
 .stato { padding: 4px 12px; font-size: 0.85em; color: var(--tenue); border-top: 1px solid var(--bordo); min-height: 1.6em; }
 .solo-mobile { display: none; }
 
+
 .albero, .albero ul { list-style: none; margin: 0; padding: 0; }
 .albero ul { padding-left: 12px; }
 .albero a { display: block; padding: 2px 4px; border-radius: 4px; text-decoration: none; color: var(--testo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -114,13 +115,11 @@ pre code { background: none; padding: 0; }
 .grafo-info { position: absolute; left: 8px; bottom: 8px; right: 8px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 6px; padding: 6px 10px; font-size: 0.88em; }
 
 @media (max-width: 900px) {
-  .corpo { grid-template-columns: 1fr; }
+  .corpo { grid-template-columns: 1fr; position: relative; }
   .pannello-link { display: none; }
-  .pannello-file { position: fixed; inset: 49px 0 0 0; background: var(--sfondo); z-index: 5; display: none; border: 0; }
+  .pannello-file { position: absolute; inset: 0; background: var(--sfondo); z-index: 5; display: none; border: 0; }
   .pannello-file.aperto { display: block; }
   .solo-mobile { display: inline-block; }
-  .azioni { gap: 3px; }
-  .azioni button { padding: 4px 5px; font-size: 0.85em; }
   .vista { padding: 12px; }
 }
 
@@ -205,3 +204,15 @@ pre code { background: none; padding: 0; }
   .spazio-pannello { overflow: visible; }
   .mappa { grid-template: 66vh auto / minmax(0, 1fr); }
 }
+
+@media (max-width: 640px) {
+  .barra { flex-wrap: wrap; }
+  .azioni { width: 100%; }
+  .azioni button { flex: 1 1 auto; padding: 6px 4px; font-size: 0.85em; }
+}
+
+/* Supervisione (la pagina del pannello in un riquadro) */
+.corpo:has(.con-supervisione) { grid-template-columns: 1fr; }
+.corpo:has(.con-supervisione) .pannello-link, .corpo:has(.con-supervisione) .pannello-file:not(.aperto) { display: none; }
+.vista:has(> .supervisione) { padding: 0; overflow: hidden; }
+.supervisione { display: block; width: 100%; height: 100%; border: 0; }

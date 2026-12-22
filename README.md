@@ -10,6 +10,7 @@ Il second brain vive nella repo **privata** [`pietrofabbri/2b`](https://github.c
 
 - È una pagina statica (HTML, CSS, JavaScript), **senza dipendenze** e senza server.
 - Parla **solo** con `api.github.com`, usando un token personale fine-grained che inserisci tu al primo accesso. La Content Security Policy blocca qualsiasi altra destinazione.
+- La supervisione è una seconda pagina statica della stessa origine: legge l'accesso dell'app (chiave `2b-app:accesso`: se cambia, va cambiata anche in `pannello`) e ha una sua Content Security Policy, che in più consente i caratteri di Google Fonts.
 - Il token resta nel tuo browser: per default solo finché chiudi la scheda; con *Ricordami* resta salvato su quel dispositivo. *Esci* lo cancella. Non finisce mai nell'URL o nella repo.
 - **Ogni salvataggio è un commit** sulla repo del second brain. Poco dopo l'Action *Aggiorna il grafo* di quella repo aggiorna grafo, indici e collegamenti.
 - L'HTML scritto nelle note **non viene mai eseguito**: il Markdown è convertito in modo sicuro (tutto escapato, link `javascript:` scartati).
@@ -26,6 +27,7 @@ Il second brain vive nella repo **privata** [`pietrofabbri/2b`](https://github.c
 | Ricerca in tutte le repo collegate al grafo (da `_grafo/indice.jsonl`) | `/` |
 | Grafo interattivo (da `_grafo/grafo.json`): filtri per tipo, evidenzia, zoom anche a due dita, doppio clic apre | `g` |
 | Vista 3D: una mappa a livelli (ambito, progetto, cartella, documento) in cui si entra e si esce, più *Tutto insieme* con quattro geometrie, colori e filtri a scelta | `3` |
+| Supervisione dei progetti: cosa aspetta te, prossimi lavori, schede da leggere e modificare. È la pagina [`pannello`](https://github.com/pietrofabbri/pannello) aperta dentro l'app | `s` |
 | Pannello dei collegamenti in entrata e in uscita di ogni nota | |
 
 ### Ambiti della mappa
@@ -45,7 +47,7 @@ I primi due livelli della mappa si decidono in `_config/ambiti.json` **nella rep
 ## Il token
 
 1. Nella schermata di accesso c'è il link **«la pagina di creazione del token»**: nome, scadenza (90 giorni) e permesso *Contents* sono già compilati.
-2. *Repository access* → **Only select repositories** → solo `2b`.
+2. *Repository access* → **Only select repositories** → `2b` e, per la supervisione, `supervisione`. A un token già creato la repo si aggiunge con **Edit**, senza rifarlo.
 3. *Repository permissions* → **Contents: Read and write**.
 4. **Generate token**, copialo nell'app. Alla scadenza l'app ti riporta alla schermata di accesso: ripeti.
 
@@ -70,6 +72,7 @@ L'Action **Test e pubblicazione** esegue i test e pubblica `dist/` su GitHub Pag
 | `src/mappa-vista.js` | Mappa a livelli: percorso, pannello, lenti, ricerca |
 | `src/spazio.js` | Vista 3D: motore WebGL, camera, etichette, senza librerie |
 | `src/spazio-vista.js` | Vista 3D: *Tutto insieme*: domande pronte, comandi, legenda, scheda del nodo |
+| `src/supervisione.js` | Supervisione: sceglie il token e apre il riquadro del pannello, sempre sulla stessa origine |
 | `src/style.css` | Stile, anche scuro e per telefono |
 
 Scritta da zero il 2026-11-07 al posto dell'app del modello originale (non più disponibile), con la stessa idea: app statica pubblica che usa l'API di GitHub e un token personale. Licenza MIT.
