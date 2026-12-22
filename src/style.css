@@ -167,10 +167,41 @@ pre code { background: none; padding: 0; }
 .spazio-filtri legend { padding: 0; color: var(--tenue); }
 .spazio-filtri input[type="range"] { width: 100%; accent-color: var(--accento); }
 
+/* Cornice e mappa a livelli */
+.spazio-cornice { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
+.spazio-modi { display: flex; }
+.spazio-modi button { border-radius: 0; font-size: 0.9em; margin-left: -1px; }
+.spazio-modi button:first-child { border-radius: 6px 0 0 6px; margin: 0; }
+.spazio-modi button:last-child { border-radius: 0 6px 6px 0; }
+.spazio-modi button[aria-pressed="true"] { background: var(--accento); border-color: var(--accento); color: var(--carta); }
+.spazio-ospite { min-height: 0; }
+.mappa { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 320px; }
+.mappa-briciole { position: absolute; left: 8px; top: 8px; right: 8px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; pointer-events: none; }
+.mappa-briciole > * { pointer-events: auto; background: var(--carta); }
+.mappa-briciole strong { padding: 2px 6px; border-radius: 6px; }
+.mappa-lenti { position: absolute; left: 8px; bottom: 8px; right: 8px; z-index: 1; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; pointer-events: none; }
+.mappa-lenti > * { pointer-events: auto; background: var(--carta); border-radius: 6px; font-size: 0.88em; }
+.mappa-scelte { display: flex; gap: 4px; align-items: center; }
+.mappa-scelte span { padding: 0 4px; color: var(--tenue); }
+.mappa-legenda { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border: 1px solid var(--bordo); padding: 5px 10px; }
+.mappa-legenda .pallino { margin-right: 5px; }
+.mappa-legenda .spazio-scala { width: 110px; }
+.mappa-luogo h2 { font-size: 1.25em; margin: 0; overflow-wrap: anywhere; }
+.mappa-luogo h3 { font-size: 0.95em; margin: 14px 0 4px; }
+.mappa-luogo p { margin: 4px 0; overflow-wrap: anywhere; }
+.spazio-pannello .mappa-figli button { position: relative; display: flex; gap: 6px; align-items: center; padding: 5px 6px 8px; }
+.mappa-barra { position: absolute; left: 6px; bottom: 3px; height: 3px; border-radius: 2px; max-width: calc(100% - 12px); }
+.spazio-pannello button.sopra { background: var(--accento-tenue); }
+.mappa-temi { display: flex; flex-wrap: wrap; gap: 4px; }
+.mappa-temi button { border-radius: 999px; padding: 2px 9px; }
+.mappa-perche { display: block; }
+
 @media (max-width: 900px) {
   .vista:has(.spazio) { overflow-y: auto; }
+  .spazio-cornice { height: auto; }
   .spazio { height: auto; grid-template: auto 62vh auto / minmax(0, 1fr); }
   .spazio-domande { flex-wrap: nowrap; overflow-x: auto; }
   .spazio-domande button { white-space: nowrap; flex-shrink: 0; }
   .spazio-pannello { overflow: visible; }
+  .mappa { grid-template: 66vh auto / minmax(0, 1fr); }
 }

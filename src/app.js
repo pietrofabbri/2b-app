@@ -6,7 +6,7 @@ import {
   cerca, leggiJsonl, sembraToken, escapeHtml,
 } from "./lib.js";
 import { creaGrafo, TIPI, coloreTipo } from "./grafo.js";
-import { mostraSpazio } from "./spazio-vista.js";
+import { mostra3D } from "./mappa-vista.js";
 
 const API = "https://api.github.com";
 const CHIAVE = "2b-app:accesso";
@@ -110,7 +110,7 @@ function mostraAccesso(errore = "") {
 
 function esci(motivo = "") {
   dimenticaAccesso();
-  Object.assign(stato, { repo: null, token: null, file: [], indice: null, grafo: null, corrente: null, modifica: false });
+  Object.assign(stato, { repo: null, token: null, file: [], indice: null, grafo: null, ambiti: undefined, corrente: null, modifica: false });
   stato.grafoVista?.distruggi(); stato.grafoVista = null;
   mostraAccesso(motivo);
 }
@@ -318,9 +318,11 @@ async function mostraVistaSpazio() {
   v.innerHTML = '<p class="piccolo">Preparo lo spazio…</p>';
   try {
     const dati = await caricaGrafo();
+    // ambiti e progetti della mappa: facoltativo, senza si ricavano dai legami
+    if (stato.ambiti === undefined) stato.ambiti = await leggiFile("_config/ambiti.json").then((f) => f.testo, () => null);
     if (location.hash !== "#/spazio") return; // nel frattempo si è passati ad altro
     stato.grafoVista?.distruggi();
-    stato.grafoVista = mostraSpazio(v, dati, { linkNodo, onApri: apriNodo });
+    stato.grafoVista = mostra3D(v, dati, { ambiti: stato.ambiti, linkNodo, onApri: apriNodo });
   } catch (e) {
     if (e.message !== "401") v.innerHTML = `<p class="errore">Vista 3D non disponibile (${escapeHtml(e.message)}).</p>`;
   }

@@ -5,12 +5,12 @@ import { coloreTipo } from "./grafo.js";
 import { prepara, adiacenze, percorso, passiDa, galassie, strati, costellazioni, orbite, categorie, misura } from "./spazio-dati.js";
 import { creaSpazio } from "./spazio.js";
 
-const TAVOLOZZA = {
+export const TAVOLOZZA = {
   chiaro: ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"],
   scuro: ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"],
 };
-const NEUTRI = { chiaro: ["#8b949e", "#b4bac1"], scuro: ["#7d8590", "#545b63"] }; // neutra, "Altro"
-const SCALA = { chiaro: ["#9dc8f7", "#0e3d7e"], scuro: ["#1757ac", "#cce3fd"] };
+export const NEUTRI = { chiaro: ["#8b949e", "#b4bac1"], scuro: ["#7d8590", "#545b63"] }; // neutra, "Altro"
+export const SCALA = { chiaro: ["#9dc8f7", "#0e3d7e"], scuro: ["#1757ac", "#cce3fd"] };
 const ROSSO = { chiaro: "#d9480f", scuro: "#ff9f5a" }; // percorso
 
 export const GEOMETRIE = {
@@ -30,12 +30,12 @@ const DOMANDE = [
   ["Che cosa c'è intorno a un nodo?", { geometria: "orbite", colore: "tipo", dimensione: "grado", luce: "vicinanza" }],
   ["A che punto sono le cose?", { geometria: "galassie", colore: "stato", dimensione: "uguale", luce: "stato" }],
 ];
-const FORME = { documento: "●", concetto: "◆", repo: "■", nota: "▲" };
+export const FORME = { documento: "●", concetto: "◆", repo: "■", nota: "▲" };
 const NOMI_TIPO = { documento: "Documenti", concetto: "Concetti", repo: "Repo", nota: "Note" };
 
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-const mescola = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
-const daCss = (v) => rgb(getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+export const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+export const mescola = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+export const daCss = (v) => rgb(getComputedStyle(document.documentElement).getPropertyValue(v).trim());
 const opzioni = (o) => Object.entries(o).map(([k, v]) => `<option value="${k}">${escapeHtml(Array.isArray(v) ? v[0] : v)}</option>`).join("");
 
 export function mostraSpazio(contenitore, dati, { linkNodo, onApri }) {

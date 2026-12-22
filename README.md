@@ -25,8 +25,22 @@ Il second brain vive nella repo **privata** [`pietrofabbri/2b`](https://github.c
 | Nota di oggi in `01-giornaliere/AAAA-MM-GG.md` | `o` |
 | Ricerca in tutte le repo collegate al grafo (da `_grafo/indice.jsonl`) | `/` |
 | Grafo interattivo (da `_grafo/grafo.json`): filtri per tipo, evidenzia, zoom anche a due dita, doppio clic apre | `g` |
-| Vista 3D dello stesso grafo: quattro geometrie, colore, dimensione e luminosità a scelta, percorso tra due nodi, filtri | `3` |
+| Vista 3D: una mappa a livelli (ambito, progetto, cartella, documento) in cui si entra e si esce, più *Tutto insieme* con quattro geometrie, colori e filtri a scelta | `3` |
 | Pannello dei collegamenti in entrata e in uscita di ogni nota | |
+
+### Ambiti della mappa
+
+I primi due livelli della mappa si decidono in `_config/ambiti.json` **nella repo del second brain** (mai qui). Senza quel file gli ambiti si ricavano dai legami tra le repo.
+
+```json
+{
+  "nomi": { "note/progetti": "Storico" },
+  "temi_ignorati": ["bozza"],
+  "ambiti": [{ "nome": "Casa", "descrizione": "…", "progetti": [{ "nome": "Orto", "contiene": ["repo-orto", "note/progetti/orto"] }] }]
+}
+```
+
+`contiene` elenca repo, cartelle o file (`repo/percorso`): vince la voce più precisa, il resto finisce in *Da collocare*.
 
 ## Il token
 
@@ -52,8 +66,10 @@ L'Action **Test e pubblicazione** esegue i test e pubblica `dist/` su GitHub Pag
 | `src/lib.js` | Funzioni pure: Markdown sicuro, wikilink, ricerca, base64 (testate) |
 | `src/grafo.js` | Grafo a forze su canvas, senza librerie |
 | `src/spazio-dati.js` | Vista 3D: gruppi, percorsi e geometrie, funzioni pure (testate) |
+| `src/spazio-albero.js` | Mappa a livelli: albero, temi, legami riassunti, sfere dentro sfere (testate) |
+| `src/mappa-vista.js` | Mappa a livelli: percorso, pannello, lenti, ricerca |
 | `src/spazio.js` | Vista 3D: motore WebGL, camera, etichette, senza librerie |
-| `src/spazio-vista.js` | Vista 3D: domande pronte, comandi, legenda, scheda del nodo |
+| `src/spazio-vista.js` | Vista 3D: *Tutto insieme*: domande pronte, comandi, legenda, scheda del nodo |
 | `src/style.css` | Stile, anche scuro e per telefono |
 
 Scritta da zero il 2026-11-07 al posto dell'app del modello originale (non più disponibile), con la stessa idea: app statica pubblica che usa l'API di GitHub e un token personale. Licenza MIT.
