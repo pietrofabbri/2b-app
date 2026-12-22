@@ -346,6 +346,11 @@ async function apriSupervisione(posto) {
   const aperta = await mostraSupervisione(v, { repo: stato.repo, gh, posto: posto || stato.postoSupervisione, attuale });
   if (aperta) stato.supervisione = aperta;
 }
+// Se una nota non salvata aveva bloccato il passaggio, l'indirizzo è già quello giusto e non c'è un hashchange.
+function vaiSupervisione() {
+  if (location.hash === "#/supervisione") instrada();
+  else location.hash = "#/supervisione";
+}
 function chiudiSupervisione() {
   stato.turnoSupervisione = null;
   $("#vista").classList.remove("con-supervisione");
@@ -446,7 +451,7 @@ $("#btn-nuova").onclick = () => nuovaNota();
 $("#btn-oggi").onclick = () => notaDiOggi();
 $("#btn-grafo").onclick = () => { location.hash = "#/grafo"; };
 $("#btn-spazio").onclick = () => { location.hash = "#/spazio"; };
-$("#btn-supervisione").onclick = () => { location.hash = "#/supervisione"; };
+$("#btn-supervisione").onclick = vaiSupervisione;
 $("#btn-menu").onclick = () => $("#pannello-file").classList.toggle("aperto");
 $("#filtro-file").addEventListener("input", (ev) => disegnaAlbero(ev.target.value));
 $("#campo-cerca").addEventListener("keydown", (ev) => {
@@ -466,7 +471,7 @@ document.addEventListener("keydown", (ev) => {
   else if (ev.key === "e" && stato.corrente && !stato.modifica) { ev.preventDefault(); stato.modifica = true; disegnaNota(); }
   else if (ev.key === "g") { ev.preventDefault(); location.hash = "#/grafo"; }
   else if (ev.key === "3") { ev.preventDefault(); location.hash = "#/spazio"; }
-  else if (ev.key === "s") { ev.preventDefault(); location.hash = "#/supervisione"; }
+  else if (ev.key === "s") { ev.preventDefault(); vaiSupervisione(); }
   else if (ev.key === "/") { ev.preventDefault(); $("#campo-cerca").focus(); }
 });
 
