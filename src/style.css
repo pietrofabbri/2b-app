@@ -119,6 +119,58 @@ pre code { background: none; padding: 0; }
   .pannello-file { position: fixed; inset: 49px 0 0 0; background: var(--sfondo); z-index: 5; display: none; border: 0; }
   .pannello-file.aperto { display: block; }
   .solo-mobile { display: inline-block; }
-  .azioni button { padding: 4px 6px; }
+  .azioni { gap: 3px; }
+  .azioni button { padding: 4px 5px; font-size: 0.85em; }
   .vista { padding: 12px; }
+}
+
+/* Spazio (vista 3D) */
+.corpo:has(.spazio) { grid-template-columns: 1fr; }
+.corpo:has(.spazio) .pannello-link, .corpo:has(.spazio) .pannello-file:not(.aperto) { display: none; }
+.vista:has(.spazio) { padding: 10px 12px; overflow: hidden; }
+.spazio { height: 100%; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 290px; gap: 10px; }
+.spazio button { font-size: 0.88em; }
+.spazio button[aria-pressed="true"] { border-color: var(--accento); background: var(--accento-tenue); }
+.spazio-domande { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+.spazio-scena { position: relative; border: 1px solid var(--bordo); border-radius: 8px; overflow: hidden; background: var(--carta); min-width: 0; min-height: 0; }
+.spazio-scena canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.spazio-gl { touch-action: none; cursor: grab; }
+.spazio-gl:focus-visible { outline: 2px solid var(--accento); outline-offset: -2px; }
+.spazio-etichette { pointer-events: none; }
+.spazio-strumenti { position: absolute; right: 8px; top: 8px; z-index: 1; display: flex; gap: 6px; }
+.spazio-avviso { position: absolute; left: 8px; bottom: 8px; z-index: 1; margin: 0; max-width: calc(100% - 16px); background: var(--carta); border: 1px solid var(--bordo); border-radius: 6px; padding: 6px 10px; font-size: 0.88em; }
+.spazio-pannello { overflow-y: auto; font-size: 0.92em; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; }
+.spazio-pannello > * { flex-shrink: 0; }
+.spazio-scelte { display: grid; gap: 6px; }
+.spazio-scelte label { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; }
+.spazio select { font: inherit; color: inherit; background: var(--carta); border: 1px solid var(--bordo); border-radius: 6px; padding: 4px 6px; min-width: 0; }
+.spazio-scelte span { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.spazio-scelte input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accento); }
+.spazio-cerca { display: grid; gap: 4px; }
+.spazio-cerca input { width: 100%; }
+.spazio-pannello ul, .spazio-pannello ol { margin: 0; padding: 0; list-style: none; }
+.spazio-pannello ol { list-style: decimal; padding-left: 22px; }
+.spazio-pannello li button { border: 0; background: none; padding: 3px 4px; text-align: left; width: 100%; overflow-wrap: anywhere; }
+.spazio-pannello li button:hover, .spazio-legenda button:hover { background: var(--accento-tenue); }
+.spazio-scheda { border: 1px solid var(--bordo); border-radius: 8px; padding: 10px; background: var(--carta); }
+.spazio-scheda h2 { font-size: 1.1em; margin: 0; overflow-wrap: anywhere; }
+.spazio-scheda h3 { font-size: 0.95em; margin: 10px 0 2px; }
+.spazio-scheda p { margin: 4px 0; overflow-wrap: anywhere; }
+.spazio-scheda ul { max-height: 180px; overflow-y: auto; }
+.spazio-azioni { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.spazio-legenda button { display: flex; gap: 6px; align-items: center; width: 100%; border-color: transparent; background: none; padding: 2px 4px; text-align: left; }
+.spazio-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spazio-scala { height: 10px; border-radius: 5px; }
+.spazio-scala-valori { display: flex; justify-content: space-between; font-size: 0.85em; color: var(--tenue); }
+.spazio-filtri summary { cursor: pointer; font-weight: 600; }
+.spazio-filtri fieldset { border: 0; padding: 0; margin: 8px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.spazio-filtri legend { padding: 0; color: var(--tenue); }
+.spazio-filtri input[type="range"] { width: 100%; accent-color: var(--accento); }
+
+@media (max-width: 900px) {
+  .vista:has(.spazio) { overflow-y: auto; }
+  .spazio { height: auto; grid-template: auto 62vh auto / minmax(0, 1fr); }
+  .spazio-domande { flex-wrap: nowrap; overflow-x: auto; }
+  .spazio-domande button { white-space: nowrap; flex-shrink: 0; }
+  .spazio-pannello { overflow: visible; }
 }
