@@ -82,6 +82,8 @@ export function creaSpazio(contenitore, grafo, { onSeleziona, onApri, onGuscio, 
   // Mappa a livelli: gusci = sfere trasparenti, ponti = legami tra sfere, prendibili = nodi che rispondono al puntatore
   let gusci = [], ponti = [], prendibili = null, contenitoreAttuale = null, sopraGuscio = null;
   const ondeggia = { x: 0, y: 0 };
+  /** Si sta arrivando a un altro livello: finché non è finito il gesto che l'ha chiesto non sposta la vista. */
+  const inArrivo = () => livelli && (performance.now() < attesaLivello || !!volo?.livello);
   const vicino = () => cam.dist * (livelli ? 0.05 : 0.002);
   const calma = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -376,7 +378,7 @@ export function creaSpazio(contenitore, grafo, { onSeleziona, onApri, onGuscio, 
   };
   /** Zoom della mappa: verso il puntatore; oltre una soglia si entra nella sfera indicata o si torna al livello sopra. */
   function zoomLivelli(f, cx, cy) {
-    if (performance.now() < attesaLivello) return;
+    if (inArrivo()) return;
     const q = canvas.getBoundingClientRect(), k = (2 * cam.dist) / (FOCALE * q.height), prima = cam.dist;
     zoom(f);
     const dx = (cx - q.left - q.width / 2) * k, dy = (cy - q.top - q.height / 2) * k, t = 1 - cam.dist / prima;
@@ -435,6 +437,7 @@ export function creaSpazio(contenitore, grafo, { onSeleziona, onApri, onGuscio, 
       const [a, b] = [...dita.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
       if (pizzico) { if (livelli) zoomLivelli(pizzico / d, (a.x + b.x) / 2, (a.y + b.y) / 2); else zoom(pizzico / d); }
       pizzico = d;
+      if (inArrivo()) return; // altrimenti due dita ancora giù fermerebbero la vista a metà strada
       sposta(dx / 2, dy / 2);
     } else if (ev.shiftKey || ev.buttons & 2) sposta(dx, dy);
     else if (mosso > 4) { cam.yaw -= dx * 0.006; cam.pitch = Math.min(1.55, Math.max(-1.55, cam.pitch + dy * 0.006)); }
@@ -503,6 +506,7 @@ export function creaSpazio(contenitore, grafo, { onSeleziona, onApri, onGuscio, 
       const stretto = Math.min(1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
       attesaLivello = performance.now() + 900;
       vola([s.x, s.y, s.z], ((s.r * FOCALE) / stretto) * 1.09, subito ? 0.01 : 900);
+      volo.livello = true;
       if (Math.abs(cam.yaw) + Math.abs(cam.pitch) > 1e-3) volo.giro = [Math.atan2(Math.sin(cam.yaw), Math.cos(cam.yaw)), cam.pitch];
     },
     inquadra,

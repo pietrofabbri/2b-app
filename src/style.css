@@ -223,6 +223,11 @@ pre code { background: none; padding: 0; }
   .azioni button { font-size: 0.75em; padding: 6px 2px; }
 }
 
+@media (max-height: 420px) {
+  .barra { flex-wrap: nowrap; padding: 4px 8px; }
+  .azioni { width: auto; flex-wrap: nowrap; }
+}
+
 /* Telefono: sotto i 16 px iPhone ingrandisce la pagina quando si tocca un campo */
 @media (pointer: coarse) {
   .editor, input, select, .spazio select { font-size: 16px; }
