@@ -257,3 +257,47 @@ export function leggiJsonl(testo) {
 export function sembraToken(t) {
   return /^(github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,})$/.test(String(t || "").trim());
 }
+
+/** Che cosa è andato storto e che cosa fare. `stato` 0 = GitHub non raggiunto. */
+export function spiegaErrore({ status, limite, riprova, message }) {
+  if (status === 0) return "GitHub non è raggiungibile: controlla la connessione e riprova";
+  if (limite) return `GitHub chiede una pausa per troppe richieste: riprova ${riprova ? `dopo le ${new Date(riprova).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })}` : "tra qualche minuto"}`;
+  if (status >= 500) return `GitHub ha un problema (errore ${status}): riprova tra poco`;
+  return message || `errore ${status}`;
+}
+
+const righeInComune = (a, b) => { // coppie [i, j] della sottosequenza comune più lunga
+  let inizio = 0, fa = a.length, fb = b.length;
+  while (inizio < fa && inizio < fb && a[inizio] === b[inizio]) inizio++;
+  while (fa > inizio && fb > inizio && a[fa - 1] === b[fb - 1]) { fa--; fb--; }
+  const out = Array.from({ length: inizio }, (_, i) => [i, i]), n = fa - inizio, m = fb - inizio;
+  if (n * m <= 4e6) { // oltre, il pezzo in mezzo conta come tutto diverso
+    const t = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) t[i][j] = a[inizio + i] === b[inizio + j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]);
+    for (let i = 0, j = 0; i < n && j < m;) if (a[inizio + i] === b[inizio + j]) out.push([inizio + i++, inizio + j++]); else if (t[i + 1][j] >= t[i][j + 1]) i++; else j++;
+  }
+  for (let k = 0; fa + k < a.length; k++) out.push([fa + k, fb + k]);
+  return out;
+};
+/**
+ * Unisce due modifiche alla stessa nota partite dallo stesso testo. Dove le due versioni toccano le stesse righe
+ * le tiene entrambe, una sotto l'altra e segnate: non si perde mai niente.
+ */
+export function unisciTesti(base, mio, altro) {
+  if (mio === altro || altro === base) return { testo: mio, conflitti: 0 };
+  if (mio === base) return { testo: altro, conflitti: 0 };
+  const [b, m, l] = [base, mio, altro].map((t) => t.split("\n"));
+  const inM = new Map(righeInComune(b, m)), inL = new Map(righeInComune(b, l));
+  const fermi = [...b.keys()].filter((i) => inM.has(i) && inL.has(i)).map((i) => [i, inM.get(i), inL.get(i)]);
+  fermi.push([b.length, m.length, l.length]);
+  const out = []; let [i0, m0, l0] = [0, 0, 0], conflitti = 0;
+  for (const [i, x, y] of fermi) {
+    const [pb, pm, pl] = [b.slice(i0, i), m.slice(m0, x), l.slice(l0, y)], [B, M, L] = [pb, pm, pl].map((v) => JSON.stringify(v));
+    if (M === L || L === B) out.push(...pm);
+    else if (M === B) out.push(...pl);
+    else { conflitti++; out.push("<<<<<<< scritto qui", ...pm, "=======", ...pl, ">>>>>>> scritto altrove"); }
+    if (i < b.length) out.push(b[i]);
+    [i0, m0, l0] = [i + 1, x + 1, y + 1];
+  }
+  return { testo: out.join("\n"), conflitti };
+}

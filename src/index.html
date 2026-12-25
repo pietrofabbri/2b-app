@@ -11,6 +11,7 @@
   <link rel="icon" href="data:,">
 </head>
 <body>
+  <p id="attesa" class="attesa" role="status" hidden>Leggo il second brain da GitHub…</p>
   <!-- Schermata di accesso -->
   <main id="accesso" class="accesso" hidden>
     <h1>Second brain</h1>
@@ -22,8 +23,9 @@
       <input id="campo-token" name="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false" required>
       <label class="spunta"><input id="campo-ricorda" type="checkbox"> Ricordami su questo dispositivo</label>
       <p class="piccolo">Senza spunta il token resta solo finché chiudi la scheda. Con la spunta resta salvato in questo browser: usala solo su dispositivi tuoi.</p>
-      <button type="submit">Entra</button>
       <p id="errore-accesso" class="errore" role="alert"></p>
+      <button type="button" id="btn-riprova" class="primario" hidden>Riprova con l'accesso salvato</button>
+      <button type="submit">Entra</button>
     </form>
     <details>
       <summary>Come creo il token</summary>

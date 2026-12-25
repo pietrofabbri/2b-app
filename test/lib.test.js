@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   escapeHtml, indovinaRepo, repoValida, urlNuovoToken, percorsoOggi, slug, contenutoNuovaNota,
   separaFrontmatter, utf8InBase64, base64InUtf8, risolviWikilink, urlSicuro, risolviRelativo,
-  markdownInHtml, cerca, leggiJsonl, sembraToken, repoSupervisione, rottaPannello, indirizzoPannello,
+  markdownInHtml, cerca, leggiJsonl, sembraToken, repoSupervisione, rottaPannello, indirizzoPannello, unisciTesti, spiegaErrore,
 } from "../src/lib.js";
 
 test("escape HTML", () => {
@@ -108,4 +108,31 @@ test("ricerca nell'indice", () => {
 test("forma del token", () => {
   assert.ok(sembraToken("github_pat_" + "A".repeat(40)));
   assert.ok(!sembraToken("password"));
+});
+
+test("unisciTesti: modifiche in punti diversi si uniscono, negli stessi punti restano tutte e due", () => {
+  const base = "uno\ndue\ntre\nquattro";
+  assert.deepEqual(unisciTesti(base, "UNO\ndue\ntre\nquattro", "uno\ndue\ntre\nquattro\ncinque"), { testo: "UNO\ndue\ntre\nquattro\ncinque", conflitti: 0 });
+  assert.deepEqual(unisciTesti(base, base, "x"), { testo: "x", conflitti: 0 });
+  assert.deepEqual(unisciTesti(base, "uno\ntre\nquattro", "uno\ndue\ntre\n4"), { testo: "uno\ntre\n4", conflitti: 0 });
+  const r = unisciTesti(base, "uno\nmio\ntre\nquattro", "uno\naltro\ntre\nquattro");
+  assert.equal(r.conflitti, 1);
+  assert.equal(r.testo, "uno\n<<<<<<< scritto qui\nmio\n=======\naltro\n>>>>>>> scritto altrove\ntre\nquattro");
+  assert.equal(unisciTesti("", "a", "b").conflitti, 1);
+});
+
+test("unisciTesti: su testi a caso nessuna riga aggiunta si perde", () => {
+  let seme = 7; const caso = (n) => (seme = (seme * 16807) % 2147483647) % n;
+  for (let giro = 0; giro < 400; giro++) {
+    const base = Array.from({ length: caso(12) }, () => `r${caso(5)}`);
+    const cambia = (chi) => { const v = base.slice(); for (let k = caso(4); k >= 0; k--) { if (caso(3)) v.splice(caso(v.length + 1), 0, `${chi}${giro}-${k}`); else if (v.length) v.splice(caso(v.length), 1); } return v; };
+    const [mio, altro] = [cambia("m"), cambia("a")], fuso = unisciTesti(base.join("\n"), mio.join("\n"), altro.join("\n")).testo.split("\n");
+    for (const riga of [...mio, ...altro].filter((x) => /-/.test(x))) assert.ok(fuso.includes(riga), `${riga} persa al giro ${giro}`);
+  }
+});
+
+test("spiegaErrore: dice che cosa fare", () => {
+  assert.match(spiegaErrore({ status: 0 }), /connessione/);
+  assert.match(spiegaErrore({ status: 403, limite: true, riprova: Date.now() }), /pausa.*dopo le \d\d:\d\d/);
+  assert.match(spiegaErrore({ status: 502 }), /502/);
 });

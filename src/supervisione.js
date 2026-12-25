@@ -19,8 +19,8 @@ export async function mostraSupervisione(contenitore, { repo, gh, posto, attuale
     await gh(`/repos/${supervisione}`);
   } catch (e) {
     if (e.message === "401" || !attuale()) return null;
-    if (e.status !== 403 && e.status !== 404) {
-      contenitore.innerHTML = `<p class="errore">Supervisione non disponibile (${escapeHtml(e.message)}).</p><button id="sup-riprova">Riprova</button>`;
+    if (e.limite || (e.status !== 403 && e.status !== 404)) {
+      contenitore.innerHTML = `<p class="errore">Supervisione non disponibile. ${escapeHtml(e.message)}.</p><button id="sup-riprova">Riprova</button>`;
       contenitore.querySelector("#sup-riprova").onclick = () => mostraDaCapo();
       return null;
     }
