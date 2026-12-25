@@ -13,6 +13,8 @@ Il second brain vive nella repo **privata** [`pietrofabbri/2b`](https://github.c
 - La supervisione è una seconda pagina statica della stessa origine: legge l'accesso dell'app (chiave `2b-app:accesso`: se cambia, va cambiata anche in `pannello`) e ha una sua Content Security Policy, che in più consente i caratteri di Google Fonts.
 - Il token resta nel tuo browser: per default solo finché chiudi la scheda; con *Ricordami* resta salvato su quel dispositivo. *Esci* lo cancella. Non finisce mai nell'URL o nella repo.
 - **Ogni salvataggio è un commit** sulla repo del second brain. Poco dopo l'Action *Aggiorna il grafo* di quella repo aggiorna grafo, indici e collegamenti.
+- **Il testo non salvato non si perde**: una bozza resta accanto all'accesso (chiave `2b-app:bozza`) finché non premi Salva, Annulla o Esci. Sopravvive a ricarica, telefono che chiude l'app e token scaduto.
+- Se la stessa nota è cambiata su un altro dispositivo, le modifiche si uniscono da sole; negli stessi punti restano le due versioni, tra `<<<<<<<` e `>>>>>>>`, e si sceglie prima di salvare.
 - L'HTML scritto nelle note **non viene mai eseguito**: il Markdown è convertito in modo sicuro (tutto escapato, link `javascript:` scartati).
 
 ## Cosa sa fare
@@ -57,6 +59,13 @@ I primi due livelli della mappa si decidono in `_config/ambiti.json` **nella rep
 npm test              # test delle funzioni e regole di sicurezza della repo
 npm run build         # copia src/ in dist/
 npm run serve -- dist # prova in locale su http://localhost:8080/
+```
+
+Prove su telefono simulato, con un GitHub finto e dati inventati (servono Playwright e la repo `pannello` accanto a questa):
+
+```bash
+npm run telefono                        # iPhone, 320 px, Android e WebView; FOTO=cartella per le schermate, SOLO=parola per uno scenario
+xvfb-run -a npm run telefono:webkit     # WebKitGTK: parente di Safari, non un iPhone
 ```
 
 L'Action **Test e pubblicazione** esegue i test e pubblica `dist/` su GitHub Pages a ogni push su `main`.

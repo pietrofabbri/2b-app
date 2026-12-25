@@ -226,6 +226,7 @@ pre code { background: none; padding: 0; }
 /* Telefono: sotto i 16 px iPhone ingrandisce la pagina quando si tocca un campo */
 @media (pointer: coarse) {
   .editor, input, select, .spazio select { font-size: 16px; }
+  .grafo-legenda input { font-size: inherit; } /* la vista classica resta com'era */
   .albero a { padding: 8px 4px; }
   .spazio-pannello li button, .spazio-legenda button { padding-block: 8px; }
   .stato:empty { display: none; }

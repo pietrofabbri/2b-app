@@ -9,6 +9,7 @@
     "test": "node --test test/*.test.js",
     "build": "node scripts/build.mjs",
     "serve": "node scripts/serve.mjs",
-    "telefono": "node test/telefono/prove.mjs"
+    "telefono": "node test/telefono/prove.mjs",
+    "telefono:webkit": "node test/telefono/webkit.mjs"
   }
 }

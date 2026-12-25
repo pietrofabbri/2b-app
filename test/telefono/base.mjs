@@ -18,7 +18,7 @@ export const TELEFONI = {
   // l'APK: una WebView, senza finestre nuove né dialoghi
   apk: { ...android, defaultBrowserType: undefined, userAgent: android.userAgent.replace("Chrome/", "Version/4.0 Chrome/").replace(/\) Apple/, "; wv) Apple") },
 };
-export async function telefono(b, nome, { accesso = TOKEN.buono, ricorda = true, rotta = "", github = creaGithub(), opz = {}, senzaWebGL = false } = {}) {
+export async function telefono(b, nome, { accesso = TOKEN.buono, ricorda = true, rotta = "", github = creaGithub(), opz = {}, senzaWebGL = false, caratteriFermi = false } = {}) {
   const cx = await b.newContext({ ...TELEFONI[nome], locale: "it-IT", timezoneId: "Europe/Rome", ...opz }), errori = [], fuori = [];
   await cx.route("**/*", async (r) => {
     const q = r.request(), u = new URL(q.url());
@@ -30,7 +30,8 @@ export async function telefono(b, nome, { accesso = TOKEN.buono, ricorda = true,
     }
     const f = u.origin === ORIGINE && statico(u.pathname, cartelle);
     if (f) return r.fulfill({ contentType: f.tipo, body: f.testo });
-    if (!/fonts\.g/.test(u.host)) fuori.push(q.url());
+    if (/fonts\.g/.test(u.host)) { if (caratteriFermi) await new Promise((f) => setTimeout(f, 20000)); return r.abort().catch(() => {}); }
+    fuori.push(q.url());
     return u.origin === ORIGINE ? r.fulfill({ status: 404, body: "" }) : r.abort();
   });
   if (accesso) await cx.addInitScript(([k, repo, token, ricorda]) => { if (location.origin === "null" || sessionStorage.__pronto) return; sessionStorage.__pronto = 1; (ricorda ? localStorage : sessionStorage).setItem(k, JSON.stringify({ repo, token })); }, [CHIAVE, REPO, accesso, ricorda]);
