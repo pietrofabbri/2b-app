@@ -32,7 +32,8 @@ test("link del token: fine-grained, 90 giorni, contents write", () => {
 test("supervisione: repo, rotte accettate e indirizzo sulla stessa origine", () => {
   assert.equal(repoSupervisione("utente/2b"), "utente/supervisione");
   assert.equal(rottaPannello("#/p/orto-di-casa/roadmap"), "#/p/orto-di-casa/roadmap");
-  for (const r of ["", undefined, "#/", "#/p/", "#/p/../x", "#/p/a/b/c", '#/p/"><img>', "javascript:alert(1)"]) assert.equal(rottaPannello(r), "");
+  assert.equal(rottaPannello("#/piano"), "#/piano");
+  for (const r of ["", undefined, "#/", "#/pianoforte", "#/a/", "#/p/", "#/p/../x", "#/p/a/b/c", '#/p/"><img>', "javascript:alert(1)"]) assert.equal(rottaPannello(r), "");
   assert.equal(indirizzoPannello("https://utente.github.io/2b-app/#/supervisione", "app", "#/p/orto"), "https://utente.github.io/pannello/?app=2b&accesso=app#/p/orto");
   assert.equal(new URL(indirizzoPannello("https://utente.github.io/2b-app/", "app", "//altro.example")).origin, "https://utente.github.io");
 });

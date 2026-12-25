@@ -54,7 +54,7 @@ function mostraMappa(contenitore, dati, { ambiti, linkNodo, onApri }) {
   contenitore.innerHTML = `<div class="spazio mappa">
     <div class="spazio-scena" id="spazio-scena">
       <nav class="mappa-briciole" id="mp-briciole" aria-label="Dove sei"></nav>
-      <div class="mappa-lenti"><div id="mp-legenda" class="mappa-legenda" role="status"></div>
+      <div class="mappa-lenti"><div id="mp-scelto" class="mappa-scelto" hidden></div><div id="mp-legenda" class="mappa-legenda" role="status"></div>
         <div class="mappa-scelte" role="group" aria-label="Accendi"><span>Accendi</span><button data-lente="nessuna">Tutto</button><button data-lente="stato">Stato</button>${conData.length ? '<button data-lente="tempo">Data</button>' : ""}</div></div>
     </div>
     <aside class="spazio-pannello" aria-label="Che cosa c'è qui">
@@ -191,6 +191,16 @@ function mostraMappa(contenitore, dati, { ambiti, linkNodo, onApri }) {
   function disegnaScheda() {
     const c = $("#mp-scheda");
     c.hidden = s.scelto < 0;
+    // sul telefono la scheda sta sotto la scena: qui si vede subito che cosa si è toccato
+    const breve = $("#mp-scelto");
+    breve.hidden = c.hidden;
+    breve.innerHTML = c.hidden ? "" : `<strong>${escapeHtml(nodi[s.scelto].l)}</strong><button data-breve="apri">Apri</button><button data-breve="dettagli">Dettagli</button><button data-breve="chiudi" aria-label="Chiudi">×</button>`;
+    if (!c.hidden) {
+      const quale = nodi[s.scelto];
+      breve.querySelector('[data-breve="apri"]').onclick = () => onApri(quale);
+      breve.querySelector('[data-breve="dettagli"]').onclick = () => c.scrollIntoView({ block: "start" });
+      breve.querySelector('[data-breve="chiudi"]').onclick = () => scegli(-1);
+    }
     if (s.scelto < 0) return;
     const n = nodi[s.scelto], altri = [...new Set(vicini[n.i].map(([j]) => j))].filter((j) => alb.casa[j]).sort((a, b) => nodi[b].grado - nodi[a].grado);
     const temi = alb.concetti.di[n.i].map((k) => ({ c: k }));

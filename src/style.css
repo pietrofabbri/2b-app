@@ -185,6 +185,7 @@ pre code { background: none; padding: 0; }
 .mappa-lenti > * { pointer-events: auto; background: var(--carta); border-radius: 6px; font-size: 0.88em; }
 .mappa-scelte { display: flex; gap: 4px; align-items: center; }
 .mappa-scelte span { padding: 0 4px; color: var(--tenue); }
+.mappa-scelto { display: none; }
 .mappa-legenda { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; border: 1px solid var(--bordo); padding: 5px 10px; }
 .mappa-legenda .pallino { margin-right: 5px; }
 .mappa-legenda .spazio-scala { width: 110px; }
@@ -205,6 +206,9 @@ pre code { background: none; padding: 0; }
   .spazio-domande { flex-wrap: nowrap; overflow-x: auto; }
   .spazio-domande button { white-space: nowrap; flex-shrink: 0; }
   .spazio-pannello { overflow: visible; }
+  .mappa-lenti > .mappa-scelto { display: flex; align-self: stretch; gap: 6px; align-items: center; padding: 6px 6px 6px 10px; border: 1px solid var(--bordo); }
+  .mappa-scelto strong { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .mappa-scelto button { min-height: 36px; }
   .mappa { grid-template: 66vh auto / minmax(0, 1fr); }
 }
 
@@ -213,6 +217,10 @@ pre code { background: none; padding: 0; }
   .azioni { width: 100%; }
   .azioni { flex-wrap: wrap; }
   .azioni button { flex: 1 1 auto; padding: 6px 4px; font-size: 0.85em; min-height: 36px; }
+}
+@media (max-width: 350px) {
+  .azioni { gap: 4px; }
+  .azioni button { font-size: 0.75em; padding: 6px 2px; }
 }
 
 /* Telefono: sotto i 16 px iPhone ingrandisce la pagina quando si tocca un campo */

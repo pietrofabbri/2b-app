@@ -40,7 +40,7 @@ export function urlNuovoToken(proprietario) {
 export const repoSupervisione = (repo) => `${repo.split("/")[0]}/supervisione`;
 
 /** Rotta del pannello accettata: "#/" oppure "#/p/<progetto>[/<sezione>]". Tutto il resto diventa "". */
-export const rottaPannello = (r) => (/^#\/p\/[a-z0-9-]+(\/[a-z0-9-]+)?$/i.test(r || "") ? r : "");
+export const rottaPannello = (r) => (/^#\/(p\/[a-z0-9-]+(\/[a-z0-9-]+)?|a\/[a-z0-9-]+|piano|te|claude|elenco)$/i.test(r || "") ? r : "");
 
 /** Indirizzo del pannello, sempre sulla stessa origine dell'app. Nell'URL non c'è mai il token. */
 export function indirizzoPannello(pagina, accesso, rotta = "") {
